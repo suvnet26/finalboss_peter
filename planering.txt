@@ -1,0 +1,15 @@
+Hotellsystem - 
+
+Interface : Kassasystem för frontdesken och restaurang/bar
+
+- Inchecking och utcheckings-system
+- Restaurang/bar
+- Bokningssystem
+
+Bokning - 
+Det ska gå att boka rum, frukost/lunch/middag och hur många gäster i förväg.
+Det ska gå att avboka eller ändra en bokning.
+
+Inchecking / Utchecking
+Incheckningssystem som kollar av mot bokningssystemet så att bokningen finns och att
+det faktiskt finns plats just på hotellet just nu.
