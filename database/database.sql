@@ -1,6 +1,7 @@
 -- MariaDB
 
 DROP TABLE IF EXISTS BookingExtras;
+DROP TABLE IF EXISTS Review;
 DROP TABLE IF EXISTS Booking;
 DROP TABLE IF EXISTS Room;
 DROP TABLE IF EXISTS Guest;
@@ -36,6 +37,16 @@ CREATE TABLE Booking (
   PRIMARY KEY (Id),
   CONSTRAINT FK_Booking_GuestID FOREIGN KEY (GuestID) REFERENCES Guest(Id),
   CONSTRAINT FK_Booking_RoomID FOREIGN KEY (RoomID) REFERENCES Room(id)
+);
+
+CREATE TABLE Review (
+  id         INT NOT NULL AUTO_INCREMENT,
+  BookingId  INT NOT NULL,
+  Rating     INT NOT NULL,
+  Message    VARCHAR(1024) NOT NULL,
+  ReviewDate DATE NOT NULL,
+  PRIMARY KEY (id),
+  CONSTRAINT FK_Review_BookingId FOREIGN KEY (BookingId) REFERENCES Booking(Id)
 );
 
 CREATE TABLE BookingExtras (
