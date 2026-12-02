@@ -4,8 +4,6 @@ using DotNetEnv;
 
 public class Repository
 {
-    
-    
     static string preConnectionString = File.ReadAllText("tokens.txt");
     static string[] connectionItems = preConnectionString.Split(';');
 
@@ -16,4 +14,5 @@ public class Repository
         User={connectionItems[3]};
         Password={connectionItems[4]};
     """;
+
 }

@@ -10,7 +10,7 @@ public class SMSNotifications : INotifications
 
     public void SendNotification(string recipient, string message)
     {
-
+        //TODO
     }
 }
 
@@ -21,6 +21,6 @@ public class EmailNotifications : INotifications
 
     public void SendNotification(string recipient, string message)
     {
-
+        //TODO
     }
 }
