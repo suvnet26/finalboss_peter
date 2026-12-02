@@ -1,19 +1,18 @@
-Hotellsystem - 
 
-Tre system:
-- Inchecking och utcheckings-system
-- Restaurang/bar
-- Bokningssystem
 
 Interfaces:
-Kassasystem för frontdesken och restaurang/bar
 Bokningsbekräftelse som skickas ut på email/sms
 
 
 Bokning:
-Det ska gå att boka rum, frukost/lunch/middag och hur många gäster i förväg.
-Det ska gå att avboka eller ändra en bokning.
+Det ska gå att boka rum, frukost/lunch/middag/olika extrapaket och hur många gäster i förväg.
+Varje bokning ska kunna innehålla flera rum och flera gäster.
+Det ska gå att avboka eller ändra en bokning. Lägga till och ta bort gäster samt ändra in och utcheckingsdatum.
 
 Inchecking / Utchecking:
 Incheckningssystem som kollar av mot bokningssystemet så att bokningen finns och att
-det faktiskt finns plats just på hotellet just nu.
+det faktiskt finns plats just på hotellet just nu. Lägger constraints i databasen för att
+förhindra dubletter av gäster och rum i bokningar.
+
+Den mesta funktionaliteten finns i databasen. Så lite komplexitet i just c#-koden.
+Mycket query-funktioner på olika sätt för att ta fram data.
