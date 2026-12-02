@@ -1,5 +1,11 @@
-public class Helpers
+namespace finalboss;
+
+using DotNetEnv;
+
+public class Repository
 {
+    
+    
     static string preConnectionString = File.ReadAllText("tokens.txt");
     static string[] connectionItems = preConnectionString.Split(';');
 
