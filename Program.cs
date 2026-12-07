@@ -8,7 +8,7 @@ class Program
         {
             MenuUI.DisplayMenu();
             System.Console.WriteLine("Val: ");
-            string input = Console.ReadLine();
+            string? input = Console.ReadLine();
 
             switch (input)
             {
