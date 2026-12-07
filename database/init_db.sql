@@ -1,7 +1,8 @@
 -- MariaDB
 
 DROP TABLE IF EXISTS RoomReservation;
-DROP TABLE IF EXISTS BookingExtras;
+DROP TABLE IF EXISTS BookingService;
+DROP TABLE IF EXISTS Service;
 DROP TABLE IF EXISTS Review;
 DROP TABLE IF EXISTS Booking;
 DROP TABLE IF EXISTS Room;
@@ -13,7 +14,6 @@ CREATE TABLE Guest (
   LName        VARCHAR(128) NOT NULL,
   MobileNumber VARCHAR(128) NOT NULL,
   Email        VARCHAR(128) NOT NULL UNIQUE,
-  SSN          VARCHAR(128) NOT NULL UNIQUE,
   PRIMARY KEY (Id)
 );
 
@@ -44,13 +44,20 @@ CREATE TABLE Review (
   CONSTRAINT FK_Review_BookingId FOREIGN KEY (BookingId) REFERENCES Booking(Id)
 );
 
-CREATE TABLE BookingExtras (
+CREATE TABLE Service (
+  Id    INT NOT NULL AUTO_INCREMENT,
+  Name  VARCHAR(128) NOT NULL,
+  Price DECIMAL(10,2) NOT NULL,
+  PRIMARY KEY (Id)
+);
+
+CREATE TABLE BookingService (
   Id        INT NOT NULL AUTO_INCREMENT,
   BookingId INT NOT NULL,
-  Name      VARCHAR(128) NOT NULL,
-  Price     DECIMAL(10,2) NOT NULL,
+  ServiceId INT NOT NULL,
   PRIMARY KEY (Id),
-  CONSTRAINT FK_BookingExtras_BookingId FOREIGN KEY (BookingId) REFERENCES Booking(Id)
+  CONSTRAINT FK_BookingService_BookingId FOREIGN KEY (BookingId) REFERENCES Booking(Id),
+  CONSTRAINT FK_BookingService_ServiceId FOREIGN KEY (ServiceId) REFERENCES Service(Id)
 );
 
 CREATE TABLE RoomReservation (
@@ -60,13 +67,14 @@ CREATE TABLE RoomReservation (
   BookingId      INT NOT NULL,
   CheckInDate    DATE NOT NULL,
   CheckOutDate   DATE NOT NULL,
-  ActualCheckIn  DATE,
-  ActualCheckOut DATE,
+  ActualCheckIn  DATE NULL,
+  ActualCheckOut DATE NULL,
   PRIMARY KEY (Id),
   CONSTRAINT FK_RoomReservation_GuestId FOREIGN KEY (GuestId) REFERENCES Guest(Id),
   CONSTRAINT FK_RoomReservation_RoomId FOREIGN KEY (RoomId) REFERENCES Room(Id),
   CONSTRAINT FK_RoomReservation_BookingId FOREIGN KEY (BookingId) REFERENCES Booking(Id)
 );
+
 
 ALTER TABLE Room
 ADD CONSTRAINT UQ_Room_RoomNumber UNIQUE (RoomNumber);
@@ -74,58 +82,59 @@ ADD CONSTRAINT UQ_Room_RoomNumber UNIQUE (RoomNumber);
 ALTER TABLE Guest
 ADD CONSTRAINT UQ_Guest_Email UNIQUE (Email);
 
-ALTER TABLE Guest
-ADD CONSTRAINT UQ_Guest_SSN UNIQUE (SSN);
+-- Guest
+INSERT INTO Guest (Id, FName, LName, MobileNumber, Email) VALUES
+(1, 'John', 'Smith', '+46701234567', 'john.smith@email.com'),
+(2, 'Emma', 'Johnson', '+46707654321', 'emma.johnson@email.com'),
+(3, 'Michael', 'Brown', '+46709876543', 'michael.brown@email.com'),
+(4, 'Sophia', 'Davis', '+46705556677', 'sophia.davis@email.com'),
+(5, 'William', 'Wilson', '+46701112233', 'william.wilson@email.com');
 
--- Guests
-INSERT INTO Guest (Id, FName, LName, MobileNumber, Email, SSN)
-VALUES
-(1, 'John', 'Smith', '+15551234567', 'john.smith@email.com', '123-45-6789'),
-(2, 'Emma', 'Johnson', '+15552345678', 'emma.johnson@email.com', '234-56-7890'),
-(3, 'Michael', 'Brown', '+15553456789', 'michael.brown@email.com', '345-67-8901'),
-(4, 'Sophia', 'Davis', '+15554567890', 'sophia.davis@email.com', '456-78-9012'),
-(5, 'James', 'Wilson', '+15555678901', 'james.wilson@email.com', '567-89-0123');
-
--- Rooms
-INSERT INTO Room (Id, RoomNumber, Type, Capacity, RatePerNight)
-VALUES
+-- Room
+INSERT INTO Room (Id, RoomNumber, Type, Capacity, RatePerNight) VALUES
 (1, 101, 'Single', 1, 89.99),
-(2, 102, 'Single', 1, 89.99),
-(3, 201, 'Double', 2, 129.99),
-(4, 202, 'Double', 2, 129.99),
-(5, 301, 'Suite', 4, 249.99);
+(2, 102, 'Double', 2, 129.99),
+(3, 201, 'Suite', 4, 249.99),
+(4, 202, 'Double', 2, 139.99),
+(5, 301, 'Deluxe Suite', 6, 399.99);
 
--- Bookings
-INSERT INTO Booking (Id, Status, Cost, BookingDate)
-VALUES
-(1, 'Confirmed', 269.97, '2026-01-10'),
-(2, 'Completed', 519.96, '2026-02-15'),
-(3, 'Confirmed', 249.99, '2026-03-05'),
-(4, 'Cancelled', 0.00, '2026-03-20'),
-(5, 'Completed', 389.97, '2026-04-01');
+-- Booking
+INSERT INTO Booking (Id, Status, Cost, BookingDate) VALUES
+(1, 'Completed', 269.98, '2026-10-01'),
+(2, 'Confirmed', 519.98, '2026-11-12'),
+(3, 'Completed', 129.99, '2026-09-18'),
+(4, 'Checked-In', 799.98, '2026-12-01'),
+(5, 'Cancelled', 0.00, '2026-11-20');
 
--- Room Reservations
+-- Service
+INSERT INTO Service (Id, Name, Price) VALUES
+(1, 'Breakfast Buffet', 15.00),
+(2, 'Airport Shuttle', 25.00),
+(3, 'Spa Access', 50.00),
+(4, 'Laundry Service', 12.50),
+(5, 'Room Service Dinner', 35.00);
+
+-- RoomReservation
 INSERT INTO RoomReservation
 (Id, GuestId, RoomId, BookingId, CheckInDate, CheckOutDate, ActualCheckIn, ActualCheckOut)
 VALUES
-(1, 1, 3, 1, '2026-05-01', '2026-05-03', '2026-05-01', NULL),
-(2, 2, 5, 2, '2026-04-10', '2026-04-12', '2026-04-10', '2026-04-12'),
-(3, 3, 1, 3, '2026-06-01', '2026-06-02', NULL, NULL),
-(4, 4, 4, 4, '2026-07-15', '2026-07-18', NULL, NULL),
-(5, 5, 3, 5, '2026-03-01', '2026-03-03', '2026-03-01', '2026-03-03');
+(1, 1, 2, 1, '2026-10-15', '2026-10-17', '2026-10-15', '2026-10-17'),
+(2, 2, 3, 2, '2026-12-20', '2026-12-22', NULL, NULL),
+(3, 3, 1, 3, '2026-09-25', '2026-09-26', '2026-09-25', '2026-09-26'),
+(4, 4, 5, 4, '2026-12-05', '2026-12-07', '2026-12-05', NULL),
+(5, 5, 4, 5, '2026-12-28', '2026-12-30', NULL, NULL);
 
--- Booking Extras
-INSERT INTO BookingExtras (Id, BookingId, Name, Price)
-VALUES
-(1, 1, 'Breakfast', 19.99),
-(2, 1, 'Airport Shuttle', 35.00),
-(3, 2, 'Spa Package', 79.99),
-(4, 3, 'Late Checkout', 25.00),
-(5, 5, 'Breakfast', 19.99),
-(6, 5, 'Parking', 15.00);
+-- BookingService
+INSERT INTO BookingService (Id, BookingId, ServiceId) VALUES
+(1, 1, 1),
+(2, 1, 5),
+(3, 2, 2),
+(4, 2, 3),
+(5, 4, 1),
+(6, 4, 3),
+(7, 4, 5);
 
--- Reviews
-INSERT INTO Review (Id, BookingId, Rating, Message, ReviewDate)
-VALUES
-(1, 2, 5, 'Excellent service and very clean room.', '2026-04-13'),
-(2, 5, 4, 'Comfortable stay, breakfast was great.', '2026-03-04');
+-- Review
+INSERT INTO Review (Id, BookingId, Rating, Message, ReviewDate) VALUES
+(1, 1, 5, 'Excellent stay, very clean room and friendly staff.', '2026-10-18'),
+(2, 3, 4, 'Comfortable room and good breakfast.', '2026-09-27');
