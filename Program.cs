@@ -13,6 +13,18 @@ class Program
             switch (input)
             {
                 case "1":
+                    GuestRepository guestrep = new GuestRepository();
+                    Guest? guest = guestrep.GetGuest("john.smith@email.com");
+                    if (guest is null)
+                    {
+                        Console.WriteLine("Guest not found.");
+                    }
+                    else
+                    {
+                        Console.WriteLine($"Name: {guest.FName} {guest.LName}");
+                        Console.WriteLine($"Mobile: {guest.MobileNumber}");
+                        Console.WriteLine($"Email: {guest.Email}");
+                    }
                     break;
                 case "2":
                     break;

@@ -1,3 +1,5 @@
+namespace finalboss;
+
 public class Guest
 {
     public int Id { get; set; }
