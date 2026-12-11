@@ -81,4 +81,17 @@ public class GuestRepository : IGuest
         """;
         return db.QuerySingleOrDefault<Guest>(sql, new { email });
     }
+
+    public bool CheckIfEmailExists(string email)
+    {
+        using IDbConnection db = new MySqlConnection(connectionString);
+        string sql = """
+            SELECT EXISTS (
+                SELECT 1
+                FROM Guest
+                WHERE Email = @email
+            )
+        """;
+        return db.ExecuteScalar<bool>(sql, new { email });
+    }
 }

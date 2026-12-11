@@ -1,4 +1,5 @@
 ﻿using System.Runtime.InteropServices;
+using MailKit.Net.Imap;
 
 namespace finalboss;
 
@@ -15,7 +16,24 @@ class Program
             switch (input)
             {
                 case "1":
-
+                    GuestRepository addingAGuest = new GuestRepository();
+                    Console.Write("Email: ");
+                    string? addEmail = Console.ReadLine();
+                    if (addingAGuest.CheckIfEmailExists(addEmail))
+                    {
+                        Console.WriteLine("A Guest with this email already exists!");
+                        MenuUI.PressKeyDelay();
+                        break;
+                    }
+                    Console.Write("First name: ");
+                    string? addFirstName = Console.ReadLine();
+                    Console.Write("Last name: ");
+                    string? addLastName = Console.ReadLine();
+                    Console.Write("Mobile number: ");
+                    string? addMobileNumber = Console.ReadLine();
+                    addingAGuest.AddGuest(addFirstName, addLastName, addMobileNumber, addEmail);
+                    Console.WriteLine("Guest added!");
+                    MenuUI.PressKeyDelay();
                     break;
                 case "2":
                     break;
@@ -27,6 +45,7 @@ class Program
                     if (guest is null)
                     {
                         Console.WriteLine("Guest not found.");
+                        MenuUI.PressKeyDelay();
                     }
                     else
                     {
@@ -34,6 +53,7 @@ class Program
                         Console.WriteLine($"Mobile: {guest.MobileNumber}");
                         Console.WriteLine($"Email: {guest.Email}");
                     }
+                    MenuUI.PressKeyDelay();
                     break;
                 case "4":
                     break;
@@ -58,6 +78,7 @@ class Program
                     if (!int.TryParse(Console.ReadLine(), out int bookingIdToCheck))
                     {
                         Console.WriteLine("Invalid booking ID.");
+                        MenuUI.PressKeyDelay();
                         break;
                     }
 
@@ -70,10 +91,13 @@ class Program
                         Console.WriteLine("Review Message:");
                         string? reviewMessage = Console.ReadLine();
                         reviewRepository.AddReview(bookingIdToCheck, rating, reviewMessage);
+                        Console.WriteLine("Review added!");
+                        MenuUI.PressKeyDelay();
                     }
                     else
                     {
                         Console.WriteLine("A review already exists for this booking!");
+                        MenuUI.PressKeyDelay();
                         break;
                     }
                     break;
@@ -84,18 +108,22 @@ class Program
                     {
                         Console.WriteLine($"Booking: {rev.BookingId} - Rating: {rev.Rating}");
                     }
+                    MenuUI.PressKeyDelay();
                     break;
                 case "15":
                     Console.Write("Type in the Booking Id of the review you want to read: ");
                     string inputBooking = Console.ReadLine();
                     ReviewRepository readReview = new ReviewRepository();
                     Console.WriteLine(readReview.ReadReview(int.Parse(inputBooking)));
+                    MenuUI.PressKeyDelay();
                     break;
                 case "16":
                     Console.Write("Remove review by Booking Id: ");
                     string reviewToRemove = Console.ReadLine();
                     ReviewRepository removeReview = new ReviewRepository();
                     removeReview.RemoveReview(int.Parse(reviewToRemove));
+                    Console.WriteLine("Review removed!");
+                    MenuUI.PressKeyDelay();
                     break;
             }
         }

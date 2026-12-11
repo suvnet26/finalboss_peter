@@ -32,4 +32,10 @@ abstract class MenuUI
         System.Console.WriteLine("* 7. Remove Booking                     *");
         System.Console.WriteLine("*****************************************");
     }
+
+    public static void PressKeyDelay()
+    {
+        Console.Write("Press a key to continue.");
+        Console.ReadKey();
+    }
 }

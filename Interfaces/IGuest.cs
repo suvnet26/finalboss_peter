@@ -13,4 +13,6 @@ public interface IGuest
     public int RemoveGuest(string email);
 
     public Guest? GetGuest(string email);
+
+    public bool CheckIfEmailExists(string email);
 }
