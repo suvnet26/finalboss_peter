@@ -1,4 +1,6 @@
-﻿namespace finalboss;
+﻿using System.Runtime.InteropServices;
+
+namespace finalboss;
 
 class Program
 {
@@ -43,6 +45,54 @@ class Program
                 case "9":
                     break;
                 case "10":
+                    break;
+                case "11":
+                    break;
+                case "12":
+                    break;
+                case "13":
+                    Console.Write("Enter booking ID: ");
+                    if (!int.TryParse(Console.ReadLine(), out int bookingIdToCheck))
+                    {
+                        Console.WriteLine("Invalid booking ID.");
+                        break;
+                    }
+
+                    ReviewRepository reviewRepository = new ReviewRepository();
+                    string? review = reviewRepository.ReadReview(bookingIdToCheck);
+                    if (review == null)
+                    {
+                        Console.WriteLine("Rate the booking from 1-5: ");
+                        int rating = int.Parse(Console.ReadLine());
+                        Console.WriteLine("Review Message:");
+                        string? reviewMessage = Console.ReadLine();
+                        reviewRepository.AddReview(bookingIdToCheck, rating, reviewMessage);
+                    }
+                    else
+                    {
+                        Console.WriteLine("A review already exists for this booking!");
+                        break;
+                    }
+                    break;
+                case "14":
+                    ReviewRepository listReviews = new ReviewRepository();
+                    List<Review> reviews = listReviews.GetReviews();
+                    foreach (Review rev in reviews)
+                    {
+                        Console.WriteLine($"Booking: {rev.BookingId} - Rating: {rev.Rating}");
+                    }
+                    break;
+                case "15":
+                    Console.Write("Type in the Booking Id of the review you want to read: ");
+                    string inputBooking = Console.ReadLine();
+                    ReviewRepository readReview = new ReviewRepository();
+                    Console.WriteLine(readReview.ReadReview(int.Parse(inputBooking)));
+                    break;
+                case "16":
+                    Console.Write("Remove review by Booking Id: ");
+                    string reviewToRemove = Console.ReadLine();
+                    ReviewRepository removeReview = new ReviewRepository();
+                    removeReview.RemoveReview(int.Parse(reviewToRemove));
                     break;
             }
         }

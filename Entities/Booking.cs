@@ -9,11 +9,11 @@ public class Booking
 
     public DateTime BookingDate { get; set; }
 
-    public Booking(int id, string status, decimal cost)
+    public Booking(int id, string status, decimal cost, DateTime bookingDate)
     {
         Id = id;
         Status = status;
         Cost = cost;
-        BookingDate = DateTime.Now;
+        BookingDate = bookingDate;
     }
 }

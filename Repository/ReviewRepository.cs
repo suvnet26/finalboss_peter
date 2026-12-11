@@ -17,14 +17,33 @@ public class ReviewRepository : IReview
         Password={connectionItems[4]};
     """;
 
-    public string ReadReview(int bookingId)
+    public int AddReview(int booking, int rating, string message)
     {
         using IDbConnection db = new MySqlConnection(connectionString);
         string sql = """
-            SELECT Review.Message FROM Review
+            INSERT INTO Review (BookingId, Rating, Message, ReviewDate)
+            VALUES (@bookingId, @rating, @message, @reviewDate)
+        """;
+        return db.Execute(sql, new { bookingId = booking, rating, message, reviewDate = DateTime.Today });
+    }
+
+    public List<Review> GetReviews()
+    {
+        using IDbConnection db = new MySqlConnection(connectionString);
+        string sql = """
+            SELECT * FROM Review
+        """;
+        return db.Query<Review>(sql).ToList();
+    }
+
+    public string? ReadReview(int bookingId)
+    {
+        using IDbConnection db = new MySqlConnection(connectionString);
+        string sql = """
+            SELECT Message FROM Review
             WHERE BookingId = @bookingId
         """;
-        return db.QuerySingle<string>(sql, new { bookingId });
+        return db.QuerySingleOrDefault<string>(sql, new { bookingId });
     }
 
     public int RemoveReview(int bookingId)

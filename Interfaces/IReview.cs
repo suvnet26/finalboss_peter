@@ -2,7 +2,11 @@ namespace finalboss;
 
 public interface IReview
 {
-    public string ReadReview(int bookingId);
+    public int AddReview(int booking, int rating, string message);
 
-    public int RemoveReview(int bookingId); 
+    public List<Review> GetReviews();
+
+    public string? ReadReview(int bookingId);
+
+    public int RemoveReview(int bookingId);
 }

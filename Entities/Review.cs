@@ -10,6 +10,9 @@ public class Review
 
     public DateTime ReviewDate { get; set; }
 
+
+    public Review() { }
+
     public Review(int id, int bookingId, int rating, string message)
     {
         Id = id;

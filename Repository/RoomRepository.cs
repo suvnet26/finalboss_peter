@@ -62,6 +62,6 @@ public class RoomRepository : IRoom
 
     public List<Room> ListAllRooms()
     {
-
+        return new List<Room>();
     }
 }
