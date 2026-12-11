@@ -15,8 +15,15 @@ class Program
             switch (input)
             {
                 case "1":
+
+                    break;
+                case "2":
+                    break;
+                case "3":
+                    Console.Write("Search by email: ");
+                    string? guestEmail = Console.ReadLine();
                     GuestRepository guestrep = new GuestRepository();
-                    Guest? guest = guestrep.GetGuest("john.smith@email.com");
+                    Guest? guest = guestrep.GetGuest(guestEmail);
                     if (guest is null)
                     {
                         Console.WriteLine("Guest not found.");
@@ -27,10 +34,6 @@ class Program
                         Console.WriteLine($"Mobile: {guest.MobileNumber}");
                         Console.WriteLine($"Email: {guest.Email}");
                     }
-                    break;
-                case "2":
-                    break;
-                case "3":
                     break;
                 case "4":
                     break;
