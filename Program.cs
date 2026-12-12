@@ -11,7 +11,7 @@ class Program
         {
             Console.Clear();
             MenuUI.DisplayMenu();
-            System.Console.WriteLine("Val: ");
+            System.Console.Write("Val: ");
             string? input = Console.ReadLine();
 
             switch (input)
@@ -93,6 +93,7 @@ class Program
                     if (availableRooms.Count == 0)
                     {
                         Console.WriteLine("No rooms found.");
+                        MenuUI.PressKeyDelay();
                     }
                     else
                     {
@@ -103,7 +104,25 @@ class Program
                     }
                     MenuUI.PressKeyDelay();
                     break;
-                case "13":
+
+                case "9":
+                    ServiceRepository listingServices = new ServiceRepository();
+                    List<Service> availableServices = listingServices.ListServices();
+                    if (availableServices.Count == 0)
+                    {
+                        Console.WriteLine("No services found.");
+                        MenuUI.PressKeyDelay();
+                    }
+                    else
+                    {
+                        foreach (Service service in availableServices)
+                        {
+                            Console.WriteLine($"{service.Name}: {service.Price}");
+                        }
+                    }
+                    MenuUI.PressKeyDelay();
+                    break;
+                case "10":
                     Console.Write("Enter booking ID: ");
                     if (!int.TryParse(Console.ReadLine(), out int bookingIdToCheck))
                     {
@@ -131,7 +150,7 @@ class Program
                         break;
                     }
                     break;
-                case "14":
+                case "11":
                     ReviewRepository listReviews = new ReviewRepository();
                     List<Review> reviews = listReviews.GetReviews();
                     foreach (Review rev in reviews)
@@ -140,14 +159,14 @@ class Program
                     }
                     MenuUI.PressKeyDelay();
                     break;
-                case "15":
+                case "12":
                     Console.Write("Type in the Booking Id of the review you want to read: ");
                     string inputBooking = Console.ReadLine();
                     ReviewRepository readReview = new ReviewRepository();
                     Console.WriteLine(readReview.ReadReview(int.Parse(inputBooking)));
                     MenuUI.PressKeyDelay();
                     break;
-                case "16":
+                case "13":
                     Console.Write("Remove review by Booking Id: ");
                     string reviewToRemove = Console.ReadLine();
                     ReviewRepository removeReview = new ReviewRepository();
