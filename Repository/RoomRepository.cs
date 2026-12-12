@@ -18,27 +18,6 @@ public class RoomRepository : IRoom
         Password={connectionItems[4]};
     """;
 
-    public int CreateRoom(int roomNumber, string roomType, int capacity, decimal ratePerNight)
-    {
-        using IDbConnection db = new MySqlConnection(connectionString);
-        string sql = """
-            INSERT INTO Room (RoomNumber, RoomType, Capacity, RatePerNight)
-            VALUES (@roomNumber, @roomType, @capacity, @ratePerNight)
-        """;
-        return db.Execute(sql, new { roomNumber, roomType, capacity, ratePerNight });
-    }
-
-    public int ChangeRoomNumber(int roomNumber, int newRoomNumber)
-    {
-        using IDbConnection db = new MySqlConnection(connectionString);
-        string sql = """
-            UPDATE Room
-            RoomNumber = @newRoomNumber
-            WHERE RoomNumber = @roomNumber
-        """;
-        return db.Execute(sql, new { roomNumber, newRoomNumber });
-    }
-
     public int ChangeRatePerNight(int roomNumber, decimal newRatePerNight)
     {
         using IDbConnection db = new MySqlConnection(connectionString);
@@ -50,18 +29,28 @@ public class RoomRepository : IRoom
         return db.Execute(sql, new { roomNumber, newRatePerNight });
     }
 
-    public int RemoveRoom(int roomNumber)
+    public List<Room> ListAllRooms()
     {
         using IDbConnection db = new MySqlConnection(connectionString);
         string sql = """
-            DELETE FROM Room
-            WHERE RoomNumber = @roomNumber
+            SELECT * FROM Room
         """;
-        return db.Execute(sql, new { roomNumber });
+        return db.Query<Room>(sql).ToList();
     }
 
-    public List<Room> ListAllRooms()
+    public List<Room> ListAllAvailableRooms()
     {
-        return new List<Room>();
+        using IDbConnection db = new MySqlConnection(connectionString);
+        string sql = """
+            SELECT r.Id, r.RoomNumber, r.Type, r.Capacity, r.RatePerNight FROM Room r
+            WHERE NOT EXISTS (
+            SELECT 1
+            FROM RoomReservation rr
+            WHERE rr.RoomId = r.Id
+                AND rr.ActualCheckIn IS NOT NULL
+                AND rr.ActualCheckOut IS NULL
+            );
+        """;
+        return db.Query<Room>(sql).ToList();
     }
 }

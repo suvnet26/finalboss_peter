@@ -49,7 +49,7 @@ class Program
                     else
                     {
                         guestToRemoveRep.RemoveGuest(guestToRemoveEmail);
-                        Console.WriteLine($"{guestToRemoveEmail} has been deleted.")
+                        Console.WriteLine($"{guestToRemoveEmail} has been deleted.");
                     }
                     MenuUI.PressKeyDelay();
                     break;
@@ -72,8 +72,36 @@ class Program
                     MenuUI.PressKeyDelay();
                     break;
                 case "4":
+                    RoomRepository showRooms = new RoomRepository();
+                    List<Room> rooms = showRooms.ListAllRooms();
+                    if (rooms.Count == 0)
+                    {
+                        Console.WriteLine("No rooms found.");
+                    }
+                    else
+                    {
+                        foreach (Room room in rooms)
+                        {
+                            Console.WriteLine($"Room {room.RoomNumber}: {room.Type}, capacity {room.Capacity}, rate {room.RatePerNight}");
+                        }
+                    }
+                    MenuUI.PressKeyDelay();
                     break;
                 case "5":
+                    RoomRepository showAvailableRooms = new RoomRepository();
+                    List<Room> availableRooms = showAvailableRooms.ListAllAvailableRooms();
+                    if (availableRooms.Count == 0)
+                    {
+                        Console.WriteLine("No rooms found.");
+                    }
+                    else
+                    {
+                        foreach (Room room in availableRooms)
+                        {
+                            Console.WriteLine($"Room {room.RoomNumber}: {room.Type}, capacity {room.Capacity}, rate {room.RatePerNight}");
+                        }
+                    }
+                    MenuUI.PressKeyDelay();
                     break;
                 case "13":
                     Console.Write("Enter booking ID: ");
