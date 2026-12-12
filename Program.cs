@@ -9,6 +9,7 @@ class Program
     {
         while (true)
         {
+            Console.Clear();
             MenuUI.DisplayMenu();
             System.Console.WriteLine("Val: ");
             string? input = Console.ReadLine();
@@ -36,6 +37,21 @@ class Program
                     MenuUI.PressKeyDelay();
                     break;
                 case "2":
+                    Console.Write("Search by email: ");
+                    string? guestToRemoveEmail = Console.ReadLine();
+                    GuestRepository guestToRemoveRep = new GuestRepository();
+                    Guest? guestToRemove = guestToRemoveRep.GetGuest(guestToRemoveEmail);
+                    if (guestToRemove is null)
+                    {
+                        Console.WriteLine("Guest not found.");
+                        MenuUI.PressKeyDelay();
+                    }
+                    else
+                    {
+                        guestToRemoveRep.RemoveGuest(guestToRemoveEmail);
+                        Console.WriteLine($"{guestToRemoveEmail} has been deleted.")
+                    }
+                    MenuUI.PressKeyDelay();
                     break;
                 case "3":
                     Console.Write("Search by email: ");
@@ -58,20 +74,6 @@ class Program
                 case "4":
                     break;
                 case "5":
-                    break;
-                case "6":
-                    break;
-                case "7":
-                    break;
-                case "8":
-                    break;
-                case "9":
-                    break;
-                case "10":
-                    break;
-                case "11":
-                    break;
-                case "12":
                     break;
                 case "13":
                     Console.Write("Enter booking ID: ");

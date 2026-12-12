@@ -14,9 +14,10 @@ abstract class MenuUI
         System.Console.WriteLine("* 7. Change Booking                     *");
         System.Console.WriteLine("* 8. Show Bookings by guest email       *");
         System.Console.WriteLine("* 9. Show Services Available            *");
-        System.Console.WriteLine("* 10. List all Reviews                  *");
-        System.Console.WriteLine("* 11. List specific Review              *");
-        System.Console.WriteLine("* 12. Remove Review                     *");
+        System.Console.WriteLine("* 10. Add Review                        *");
+        System.Console.WriteLine("* 11. List all Reviews                  *");
+        System.Console.WriteLine("* 12. List specific Review              *");
+        System.Console.WriteLine("* 13. Remove Review                     *");
         System.Console.WriteLine("*****************************************");
     }
 
