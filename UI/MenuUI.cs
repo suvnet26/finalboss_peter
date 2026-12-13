@@ -10,14 +10,15 @@ abstract class MenuUI
         System.Console.WriteLine("* 3. Search Guest by email              *");
         System.Console.WriteLine("* 4. List all room types                *");
         System.Console.WriteLine("* 5. List all currently available rooms *");
-        System.Console.WriteLine("* 6. Add Booking                        *");
-        System.Console.WriteLine("* 7. Change Booking                     *");
-        System.Console.WriteLine("* 8. Show Bookings by guest email       *");
-        System.Console.WriteLine("* 9. Show Services Available            *");
-        System.Console.WriteLine("* 10. Add Review                        *");
-        System.Console.WriteLine("* 11. List all Reviews                  *");
-        System.Console.WriteLine("* 12. List specific Review              *");
-        System.Console.WriteLine("* 13. Remove Review                     *");
+        System.Console.WriteLine("* 6. Change Rooms                       *");
+        System.Console.WriteLine("* 7. Add Booking                        *");
+        System.Console.WriteLine("* 8. Change Booking                     *");
+        System.Console.WriteLine("* 9. Show Bookings by guest email       *");
+        System.Console.WriteLine("* 10. Show Services Available           *");
+        System.Console.WriteLine("* 11. Add Review                        *");
+        System.Console.WriteLine("* 12. List all Reviews                  *");
+        System.Console.WriteLine("* 13. List specific Review              *");
+        System.Console.WriteLine("* 14. Remove Review                     *");
         System.Console.WriteLine("*****************************************");
     }
 
@@ -32,6 +33,17 @@ abstract class MenuUI
         System.Console.WriteLine("* 6. Remove Service from Booking        *");
         System.Console.WriteLine("* 7. Remove Booking                     *");
         System.Console.WriteLine("* 8. Exit Booking Menu                  *");
+        System.Console.WriteLine("*****************************************");
+    }
+
+    public static void DisplayChangeRoomsMenu()
+    {
+        System.Console.WriteLine("*****************************************");
+        System.Console.WriteLine("* 1. Change Room Number                 *");
+        System.Console.WriteLine("* 2. Change Room Type                   *");
+        System.Console.WriteLine("* 3. Change Room Capacity               *");
+        System.Console.WriteLine("* 4. Change Room Rate per night         *");
+        System.Console.WriteLine("* 5. Exit Room Change Menu              *");
         System.Console.WriteLine("*****************************************");
     }
 

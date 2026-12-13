@@ -18,12 +18,65 @@ public class RoomRepository : IRoom
         Password={connectionItems[4]};
     """;
 
+    public int AddRoom(int roomNumber, string type, int capacity, decimal ratePerNight)
+    {
+        using IDbConnection db = new MySqlConnection(connectionString);
+        string sql = """
+            INSERT INTO Room (RoomNumber, Type, Capacity, RatePerNight)
+            VALUES (@roomNumber, @type, @capacity, @ratePerNight)
+        """;
+        return db.Execute(sql, new { roomNumber, type, capacity, ratePerNight });
+    }
+
+    public int RemoveRoom(int roomNumber)
+    {
+        using IDbConnection db = new MySqlConnection(connectionString);
+        string sql = """
+            DELETE FROM Room
+            WHERE RoomNumber = @roomNumber
+        """;
+        return db.Execute(sql, new { roomNumber });
+    }
+
+    public int ChangeRoomType(int roomNumber, string newRoomType)
+    {
+        using IDbConnection db = new MySqlConnection(connectionString);
+        string sql = """
+            UPDATE Room
+            SET Type = @newRoomType
+            WHERE RoomNumber = @roomNumber
+        """;
+        return db.Execute(sql, new { roomNumber, newRoomType });
+    }
+
+    public int ChangeRoomNumber(int roomNumber, int newRoomNumber)
+    {
+        using IDbConnection db = new MySqlConnection(connectionString);
+        string sql = """
+            UPDATE Room
+            SET RoomNumber = @newRoomNumber
+            WHERE RoomNumber = @roomNumber
+        """;
+        return db.Execute(sql, new { roomNumber, newRoomNumber });
+    }
+
+    public int ChangeRoomCapacity(int roomNumber, string newCapacity)
+    {
+        using IDbConnection db = new MySqlConnection(connectionString);
+        string sql = """
+            UPDATE Room
+            SET Capacity = @newCapacity
+            WHERE RoomNumber = @roomNumber
+        """;
+        return db.Execute(sql, new { roomNumber, newCapacity });
+    }
+
     public int ChangeRatePerNight(int roomNumber, decimal newRatePerNight)
     {
         using IDbConnection db = new MySqlConnection(connectionString);
         string sql = """
             UPDATE Room
-            RatePerNight = @newRatePerNight
+            SET RatePerNight = @newRatePerNight
             WHERE RoomNumber = @roomNumber
         """;
         return db.Execute(sql, new { roomNumber, newRatePerNight });

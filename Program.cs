@@ -105,6 +105,15 @@ class Program
                     MenuUI.PressKeyDelay();
                     break;
 
+                case "6":
+                    while (true)
+                    {
+                        Console.Clear();
+                        MenuUI.DisplayChangeRoomsMenu();
+                        System.Console.Write("Val: ");
+                        string? roomMenuInput = Console.ReadLine();
+                        
+                    }
                 case "9":
                     ServiceRepository listingServices = new ServiceRepository();
                     List<Service> availableServices = listingServices.ListServices();

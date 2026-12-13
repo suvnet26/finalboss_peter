@@ -1,7 +1,18 @@
 public interface IRoom
 {
 
-    public int ChangeRatePerNight(int roomNumber, decimal ratePerNight);
+
+    public int AddRoom(int roomNumber, string type, int capacity, decimal ratePerNight);
+
+    public int RemoveRoom(int roomNumber);
+
+    public int ChangeRoomType(int roomNumber, string newRoomType);
+
+    public int ChangeRoomNumber(int oldRoomNumber, int newRoomNumber);
+
+    public int ChangeRoomCapacity(int roomNumber, int oldCapacity, int newCapacity);
+
+    public int ChangeRoomRatePerNight(int roomNumber, decimal ratePerNight);
 
     public List<Room> ListAllRooms();
 
