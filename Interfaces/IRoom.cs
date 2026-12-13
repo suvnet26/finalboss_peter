@@ -10,7 +10,7 @@ public interface IRoom
 
     public int ChangeRoomNumber(int oldRoomNumber, int newRoomNumber);
 
-    public int ChangeRoomCapacity(int roomNumber, int oldCapacity, int newCapacity);
+    public int ChangeRoomCapacity(int roomNumber, int newCapacity);
 
     public int ChangeRoomRatePerNight(int roomNumber, decimal ratePerNight);
 

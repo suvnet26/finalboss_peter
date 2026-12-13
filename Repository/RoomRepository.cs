@@ -60,7 +60,7 @@ public class RoomRepository : IRoom
         return db.Execute(sql, new { roomNumber, newRoomNumber });
     }
 
-    public int ChangeRoomCapacity(int roomNumber, string newCapacity)
+    public int ChangeRoomCapacity(int roomNumber, int newCapacity)
     {
         using IDbConnection db = new MySqlConnection(connectionString);
         string sql = """
@@ -71,7 +71,7 @@ public class RoomRepository : IRoom
         return db.Execute(sql, new { roomNumber, newCapacity });
     }
 
-    public int ChangeRatePerNight(int roomNumber, decimal newRatePerNight)
+    public int ChangeRoomRatePerNight(int roomNumber, decimal newRatePerNight)
     {
         using IDbConnection db = new MySqlConnection(connectionString);
         string sql = """
