@@ -60,26 +60,26 @@ public class RoomRepository : IRoom
         return db.Execute(sql, new { roomNumber, newRoomNumber });
     }
 
-    public int ChangeRoomCapacity(int roomNumber, int newCapacity)
+    public int ChangeRoomCapacity(string type, int newCapacity)
     {
         using IDbConnection db = new MySqlConnection(connectionString);
         string sql = """
             UPDATE Room
             SET Capacity = @newCapacity
-            WHERE RoomNumber = @roomNumber
+            WHERE Type = @type
         """;
-        return db.Execute(sql, new { roomNumber, newCapacity });
+        return db.Execute(sql, new { type, newCapacity });
     }
 
-    public int ChangeRoomRatePerNight(int roomNumber, decimal newRatePerNight)
+    public int ChangeRoomRatePerNight(string type, decimal newRatePerNight)
     {
         using IDbConnection db = new MySqlConnection(connectionString);
         string sql = """
             UPDATE Room
             SET RatePerNight = @newRatePerNight
-            WHERE RoomNumber = @roomNumber
+            WHERE Type = @type
         """;
-        return db.Execute(sql, new { roomNumber, newRatePerNight });
+        return db.Execute(sql, new { type, newRatePerNight });
     }
 
     public Room? GetRoom(int roomNumber)

@@ -10,9 +10,9 @@ public interface IRoom
 
     public int ChangeRoomNumber(int oldRoomNumber, int newRoomNumber);
 
-    public int ChangeRoomCapacity(int roomNumber, int newCapacity);
+    public int ChangeRoomCapacity(string type, int newCapacity);
 
-    public int ChangeRoomRatePerNight(int roomNumber, decimal ratePerNight);
+    public int ChangeRoomRatePerNight(string type, decimal ratePerNight);
 
     public Room? GetRoom(int roomNumber);
 
