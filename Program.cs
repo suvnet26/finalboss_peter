@@ -16,6 +16,7 @@ class Program
 
             switch (input)
             {
+
                 case "1":
                     GuestRepository addingAGuest = new GuestRepository();
                     Console.Write("Email: ");
@@ -36,6 +37,7 @@ class Program
                     Console.WriteLine("Guest added!");
                     MenuUI.PressKeyDelay();
                     break;
+
                 case "2":
                     Console.Write("Search by email: ");
                     string? guestToRemoveEmail = Console.ReadLine();
@@ -53,6 +55,7 @@ class Program
                     }
                     MenuUI.PressKeyDelay();
                     break;
+
                 case "3":
                     Console.Write("Search by email: ");
                     string? guestEmail = Console.ReadLine();
@@ -71,6 +74,7 @@ class Program
                     }
                     MenuUI.PressKeyDelay();
                     break;
+
                 case "4":
                     RoomRepository showRooms = new RoomRepository();
                     List<Room> rooms = showRooms.ListAllRooms();
@@ -87,6 +91,7 @@ class Program
                     }
                     MenuUI.PressKeyDelay();
                     break;
+
                 case "5":
                     RoomRepository showAvailableRooms = new RoomRepository();
                     List<Room> availableRooms = showAvailableRooms.ListAllAvailableRooms();
@@ -112,8 +117,38 @@ class Program
                         MenuUI.DisplayChangeRoomsMenu();
                         System.Console.Write("Val: ");
                         string? roomMenuInput = Console.ReadLine();
-                        
+                        switch (roomMenuInput)
+                        {
+
+                            case "1":
+                                RoomRepository getRoomRepo = new RoomRepository();
+                                Console.Write("Which room would you like to change the number for?: ");
+                                int oldRoomNumberInput = int.Parse(Console.ReadLine());
+                                Room? roomToCheck = getRoomRepo.GetRoom(oldRoomNumberInput);
+                                if (roomToCheck is null)
+                                {
+                                    Console.WriteLine("No such room exists.");
+                                    MenuUI.PressKeyDelay();
+                                    break;
+                                }
+                                else
+                                {
+                                    Console.Write("Enter new room number: ");
+                                    int newRoomNumber = int.Parse(Console.ReadLine());
+                                    getRoomRepo.ChangeRoomNumber(oldRoomNumberInput, newRoomNumber);
+                                    Console.WriteLine("Room number changed!");
+                                    MenuUI.PressKeyDelay();
+                                    break;
+                                }
+
+                            case "2":
+                                break;
+
+
+                        }
+
                     }
+
                 case "9":
                     ServiceRepository listingServices = new ServiceRepository();
                     List<Service> availableServices = listingServices.ListServices();
@@ -131,6 +166,7 @@ class Program
                     }
                     MenuUI.PressKeyDelay();
                     break;
+
                 case "10":
                     Console.Write("Enter booking ID: ");
                     if (!int.TryParse(Console.ReadLine(), out int bookingIdToCheck))
@@ -159,6 +195,7 @@ class Program
                         break;
                     }
                     break;
+
                 case "11":
                     ReviewRepository listReviews = new ReviewRepository();
                     List<Review> reviews = listReviews.GetReviews();
@@ -168,6 +205,7 @@ class Program
                     }
                     MenuUI.PressKeyDelay();
                     break;
+
                 case "12":
                     Console.Write("Type in the Booking Id of the review you want to read: ");
                     string inputBooking = Console.ReadLine();
@@ -175,6 +213,7 @@ class Program
                     Console.WriteLine(readReview.ReadReview(int.Parse(inputBooking)));
                     MenuUI.PressKeyDelay();
                     break;
+
                 case "13":
                     Console.Write("Remove review by Booking Id: ");
                     string reviewToRemove = Console.ReadLine();

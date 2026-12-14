@@ -82,6 +82,16 @@ public class RoomRepository : IRoom
         return db.Execute(sql, new { roomNumber, newRatePerNight });
     }
 
+    public Room? GetRoom(int roomNumber)
+    {
+        using IDbConnection db = new MySqlConnection(connectionString);
+        string sql = """
+            SELECT Id, RoomNumber, Type, Capacity, RatePerNight FROM Room
+            WHERE RoomNumber = @roomNumber
+        """;
+        return db.QuerySingleOrDefault<Room>(sql, new { roomNumber });
+    }
+
     public List<Room> ListAllRooms()
     {
         using IDbConnection db = new MySqlConnection(connectionString);

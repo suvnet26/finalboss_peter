@@ -14,6 +14,8 @@ public interface IRoom
 
     public int ChangeRoomRatePerNight(int roomNumber, decimal ratePerNight);
 
+    public Room? GetRoom(int roomNumber);
+
     public List<Room> ListAllRooms();
 
     public List<Room> ListAllAvailableRooms();
