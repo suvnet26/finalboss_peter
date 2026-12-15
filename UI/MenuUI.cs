@@ -5,15 +5,15 @@ abstract class MenuUI
     public static void DisplayMenu()
     {
         System.Console.WriteLine("*****************************************");
-        System.Console.WriteLine("* 1. Add guest                          *");
-        System.Console.WriteLine("* 2. Remove guest                       *");
-        System.Console.WriteLine("* 3. Search Guest by email              *");
-        System.Console.WriteLine("* 4. List all room types                *");
-        System.Console.WriteLine("* 5. List all currently available rooms *");
-        System.Console.WriteLine("* 6. Change Rooms                       *");
-        System.Console.WriteLine("* 7. Add Booking                        *");
-        System.Console.WriteLine("* 8. Change Booking                     *");
-        System.Console.WriteLine("* 9. Show Bookings by guest email       *");
+        System.Console.WriteLine("* 1. Check in                           *");
+        System.Console.WriteLine("* 2. Check out                          *");
+        System.Console.WriteLine("* 3. Add guest                          *");
+        System.Console.WriteLine("* 4. Remove guest                       *");
+        System.Console.WriteLine("* 5. Search Guest by email              *");
+        System.Console.WriteLine("* 6. List all room types                *");
+        System.Console.WriteLine("* 7. List all currently available rooms *");
+        System.Console.WriteLine("* 8. Change Rooms                       *");
+        System.Console.WriteLine("* 9. Change Booking                    *");
         System.Console.WriteLine("* 10. Show Services Available           *");
         System.Console.WriteLine("* 11. Add Review                        *");
         System.Console.WriteLine("* 12. List all Reviews                  *");

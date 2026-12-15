@@ -18,7 +18,7 @@ public class BookingRepository : IBooking
         Password={connectionItems[4]};
     """;
 
-    public int CreateBooking(Booking booking, RoomReservation roomReservation)
+    public int CreateBooking(z RoomReservation roomReservation)
     {
         return 1;
     }
