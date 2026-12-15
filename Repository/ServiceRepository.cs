@@ -7,21 +7,16 @@ namespace finalboss;
 
 public class ServiceRepository : IService
 {
-    static string preConnectionString = File.ReadAllText("tokens.txt");
-    static string[] connectionItems = preConnectionString.Split(';');
-
-    static string connectionString = $"""
-        Server={connectionItems[0]};
-        Port={connectionItems[1]};
-        Database={connectionItems[2]};
-        User={connectionItems[3]};
-        Password={connectionItems[4]};
-    """;
+    public string ConnectionString { get; set; }
+    public ServiceRepository(string connectionString)
+    {
+        ConnectionString = connectionString;
+    }
 
     public List<Service> ListServices()
     {
-        using IDbConnection db = new MySqlConnection(connectionString);
-        string sql = """
+        using IDbConnection db = new MySqlConnection(ConnectionString);
+        const string sql = """
             SELECT * FROM Service
         """;
         return db.Query<Service>(sql).ToList();

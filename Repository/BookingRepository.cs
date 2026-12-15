@@ -7,18 +7,13 @@ using System.Data;
 public class BookingRepository : IBooking
 {
 
-    static string preConnectionString = File.ReadAllText("tokens.txt");
-    static string[] connectionItems = preConnectionString.Split(';');
+    public string ConnectionString { get; set; }
+    public BookingRepository(string connectionString)
+    {
+        ConnectionString = connectionString;
+    }
 
-    static string connectionString = $"""
-        Server={connectionItems[0]};
-        Port={connectionItems[1]};
-        Database={connectionItems[2]};
-        User={connectionItems[3]};
-        Password={connectionItems[4]};
-    """;
-
-    public int CreateBooking(z RoomReservation roomReservation)
+    public int CreateBooking(Booking booking, RoomReservation roomReservation)
     {
         return 1;
     }
@@ -26,8 +21,8 @@ public class BookingRepository : IBooking
     public List<Booking> GetBookings(string email)
     {
 
-        using IDbConnection db = new MySqlConnection(connectionString);
-        string sql = """
+        using IDbConnection db = new MySqlConnection(ConnectionString);
+        const string sql = """
             SELECT DISTINCT Booking.Id, Booking.Status, Booking.Cost, Booking.BookingDate FROM Booking
             JOIN RoomReservation ON RoomReservation.BookingId = Booking.Id
             JOIN Guest ON Guest.Id = RoomReservation.GuestId

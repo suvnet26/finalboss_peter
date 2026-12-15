@@ -1,37 +1,45 @@
 using MySql.Data.MySqlClient;
 using Dapper;
 using System.Data;
+using System.Configuration;
 
 namespace finalboss;
 
 
 public class GuestRepository : IGuest
 {
-    static string preConnectionString = File.ReadAllText("tokens.txt");
-    static string[] connectionItems = preConnectionString.Split(';');
-
-    static string connectionString = $"""
-        Server={connectionItems[0]};
-        Port={connectionItems[1]};
-        Database={connectionItems[2]};
-        User={connectionItems[3]};
-        Password={connectionItems[4]};
-    """;
+    public string ConnectionString { get; set; }
+    public GuestRepository(string connectionString)
+    {
+        ConnectionString = connectionString;
+    }
 
     public int AddGuest(string fName, string lName, string mobileNumber, string email)
     {
-        using IDbConnection db = new MySqlConnection(connectionString);
-        string sql = """
+        using IDbConnection db = new MySqlConnection(ConnectionString);
+
+        const string existsSql = """
+        SELECT EXISTS (
+            SELECT 1
+            FROM Guest
+            WHERE Email = @email
+        )
+        """;
+
+        if (db.ExecuteScalar<bool>(existsSql, new { email }))
+            return 0;
+
+        const string insertSql = """
             INSERT INTO Guest (FName, LName, MobileNumber, Email)
             VALUES (@fName, @lName, @mobileNumber, @email)
         """;
-        return db.Execute(sql, new { fName, lName, mobileNumber, email });
+        return db.Execute(insertSql, new { fName, lName, mobileNumber, email });
     }
 
     public int ChangeName(string email, string fName, string lName)
     {
-        using IDbConnection db = new MySqlConnection(connectionString);
-        string sql = """
+        using IDbConnection db = new MySqlConnection(ConnectionString);
+        const string sql = """
             UPDATE Guest
             SET FName = @fName, LName = @lName
             WHERE Email = @email
@@ -41,8 +49,8 @@ public class GuestRepository : IGuest
 
     public int ChangeMobileNumber(string email, string mobileNumber)
     {
-        using IDbConnection db = new MySqlConnection(connectionString);
-        string sql = """
+        using IDbConnection db = new MySqlConnection(ConnectionString);
+        const string sql = """
             UPDATE Guest
             SET MobileNumber = @mobileNumber
             WHERE Email = @email
@@ -52,8 +60,8 @@ public class GuestRepository : IGuest
 
     public int ChangeEmail(string email, string newEmail)
     {
-        using IDbConnection db = new MySqlConnection(connectionString);
-        string sql = """
+        using IDbConnection db = new MySqlConnection(ConnectionString);
+        const string sql = """
             UPDATE Guest
             SET Email = @newEmail
             WHERE Email = @email
@@ -63,8 +71,8 @@ public class GuestRepository : IGuest
 
     public int RemoveGuest(string email)
     {
-        using IDbConnection db = new MySqlConnection(connectionString);
-        string sql = """
+        using IDbConnection db = new MySqlConnection(ConnectionString);
+        const string sql = """
             DELETE FROM Guest
             WHERE Email = @email
         """;
@@ -73,8 +81,8 @@ public class GuestRepository : IGuest
 
     public Guest? GetGuest(string email)
     {
-        using IDbConnection db = new MySqlConnection(connectionString);
-        string sql = """
+        using IDbConnection db = new MySqlConnection(ConnectionString);
+        const string sql = """
             SELECT Id, FName, LName, MobileNumber, Email
             FROM Guest
             WHERE Email = @email
@@ -84,8 +92,8 @@ public class GuestRepository : IGuest
 
     public bool CheckIfEmailExists(string email)
     {
-        using IDbConnection db = new MySqlConnection(connectionString);
-        string sql = """
+        using IDbConnection db = new MySqlConnection(ConnectionString);
+        const string sql = """
             SELECT EXISTS (
                 SELECT 1
                 FROM Guest
