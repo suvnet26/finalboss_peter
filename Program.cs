@@ -35,9 +35,62 @@ class Program
             switch (input)
             {
 
-                case "1":
+                case "1": // Checkin
+                    {
+                        Console.Write("Guest email: ");
+                        string? email = Console.ReadLine();
 
-                    break;
+                        if (string.IsNullOrWhiteSpace(email))
+                        {
+                            Console.WriteLine("Email is required.");
+                            break;
+                        }
+
+                        Guest? bookingGuest = guestRepository.GetGuest(email);
+                        if (bookingGuest is null)
+                        {
+                            Console.WriteLine("Guest not found.");
+                            break;
+                        }
+
+                        Console.Write("Room number: ");
+                        if (!int.TryParse(Console.ReadLine(), out int roomNumber))
+                        {
+                            Console.WriteLine("Invalid room number.");
+                            break;
+                        }
+
+                        Room? room = roomRepository.GetRoom(roomNumber);
+                        if (room is null)
+                        {
+                            Console.WriteLine("Room not found.");
+                            break;
+                        }
+
+                        Console.Write("Check-in date (yyyy-MM-dd): ");
+                        if (!DateTime.TryParse(Console.ReadLine(), out DateTime checkIn))
+                        {
+                            Console.WriteLine("Invalid check-in date.");
+                            break;
+                        }
+
+                        Console.Write("Check-out date (yyyy-MM-dd): ");
+                        if (!DateTime.TryParse(Console.ReadLine(), out DateTime checkOut) ||
+                            checkOut.Date <= checkIn.Date)
+                        {
+                            Console.WriteLine("Invalid check-out date.");
+                            break;
+                        }
+
+                        int nights = (checkOut.Date - checkIn.Date).Days;
+                        var booking = new Booking(0, "Confirmed", room.RatePerNight * nights, DateTime.Today);
+                        var reservation = new RoomReservation(0, bookingGuest.Id, room.Id, 0, checkIn, checkOut);
+
+                        int bookingId = bookingRepository.CreateBooking(booking, reservation);
+                        Console.WriteLine($"Booking created with ID {bookingId}.");
+                        MenuUI.PressKeyDelay();
+                        break;
+                    }
 
                 case "2":
                     break;

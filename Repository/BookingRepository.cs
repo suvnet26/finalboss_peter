@@ -3,6 +3,8 @@ using finalboss;
 using MySql.Data.MySqlClient;
 using Dapper;
 using System.Data;
+using System.Transactions;
+using ZstdSharp.Unsafe;
 
 public class BookingRepository : IBooking
 {
@@ -15,7 +17,67 @@ public class BookingRepository : IBooking
 
     public int CreateBooking(Booking booking, RoomReservation roomReservation)
     {
-        return 1;
+        using IDbConnection db = new MySqlConnection(ConnectionString);
+        db.Open();
+
+        using var transaction = db.BeginTransaction();
+
+        const string insertBookingSql = """
+            INSERT INTO Booking (Status, Cost, BookingDate)
+            VALUES (@Status, @Cost, @BookingDate)
+            """;
+
+        db.Execute(insertBookingSql, booking, transaction);
+
+        int bookingId = db.ExecuteScalar<int>("SELECT LAST_INSERT_ID();", transaction: transaction);
+
+        roomReservation.BookingId = bookingId;
+
+        const string insertReservationSql = """
+            INSERT INTO RoomReservation (GuestId, RoomId, BookingId, CheckInDate, CheckOutDate)
+            VALUES (@GuestId, @RoomId, @BookingId, @CheckInDate, @CheckOutDate)
+        """;
+
+        db.Execute(insertReservationSql, new
+        {
+            roomReservation.GuestId,
+            roomReservation.RoomId,
+            roomReservation.BookingId,
+            CheckInDate = roomReservation.CheckinDate,
+            roomReservation.CheckOutDate
+        }, transaction);
+
+        transaction.Commit();
+        return bookingId;
+    }
+
+
+
+    public int AddServiceToBooking(int bookingId, int serviceId)
+    {
+        using MySqlConnection db = new MySqlConnection(ConnectionString);
+        db.Open();
+
+        using var transaction = db.BeginTransaction();
+
+        const string insertSql = """
+        INSERT INTO BookingService (BookingId, ServiceId)
+        VALUES (@bookingId, @serviceId)
+        """;
+
+        int rowsInserted = db.Execute(
+            insertSql, new { bookingId, serviceId }, transaction);
+
+        const string updateCostSql = """
+        UPDATE Booking
+        SET Cost = Cost + (SELECT Price FROM Service WHERE Id = @serviceId)
+        WHERE Id = @bookingId
+        """;
+
+        db.Execute(updateCostSql, new { bookingId, serviceId }, transaction);
+
+        transaction.Commit();
+        return rowsInserted;
     }
 
     public List<Booking> GetBookings(string email)
