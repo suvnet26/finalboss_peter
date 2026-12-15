@@ -13,12 +13,13 @@ abstract class MenuUI
         System.Console.WriteLine("* 6. List all room types                *");
         System.Console.WriteLine("* 7. List all currently available rooms *");
         System.Console.WriteLine("* 8. Change Rooms                       *");
-        System.Console.WriteLine("* 9. Change Booking                    *");
+        System.Console.WriteLine("* 9. Change Booking                     *");
         System.Console.WriteLine("* 10. Show Services Available           *");
         System.Console.WriteLine("* 11. Add Review                        *");
         System.Console.WriteLine("* 12. List all Reviews                  *");
         System.Console.WriteLine("* 13. List specific Review              *");
         System.Console.WriteLine("* 14. Remove Review                     *");
+        System.Console.WriteLine("* 15. Exit Program                      *");
         System.Console.WriteLine("*****************************************");
     }
 

@@ -19,6 +19,12 @@ class Program
     GuestRepository guestRepository = new GuestRepository(connectionString);
     public static void Main()
     {
+        BookingRepository bookingRepository = new BookingRepository(connectionString);
+        GuestRepository guestRepository = new GuestRepository(connectionString);
+        ReviewRepository reviewRepository = new ReviewRepository(connectionString);
+        RoomRepository roomRepository = new RoomRepository(connectionString);
+        ServiceRepository serviceRepository = new ServiceRepository(connectionString);
+
         while (true)
         {
             Console.Clear();
@@ -37,10 +43,9 @@ class Program
                     break;
 
                 case "3": // Add new guest
-                    GuestRepository addingAGuest = new GuestRepository(connectionString);
                     Console.Write("Email: ");
                     string? addEmail = Console.ReadLine();
-                    if (addingAGuest.CheckIfEmailExists(addEmail))
+                    if (guestRepository.CheckIfEmailExists(addEmail))
                     {
                         Console.WriteLine("A Guest with this email already exists!");
                         MenuUI.PressKeyDelay();
@@ -52,7 +57,7 @@ class Program
                     string? addLastName = Console.ReadLine();
                     Console.Write("Mobile number: ");
                     string? addMobileNumber = Console.ReadLine();
-                    addingAGuest.AddGuest(addFirstName, addLastName, addMobileNumber, addEmail);
+                    guestRepository.AddGuest(addFirstName, addLastName, addMobileNumber, addEmail);
                     Console.WriteLine("Guest added!");
                     MenuUI.PressKeyDelay();
                     break;
@@ -60,8 +65,7 @@ class Program
                 case "4": // Remove guest
                     Console.Write("Search by email: ");
                     string? guestToRemoveEmail = Console.ReadLine();
-                    GuestRepository guestToRemoveRep = new GuestRepository(connectionString);
-                    Guest? guestToRemove = guestToRemoveRep.GetGuest(guestToRemoveEmail);
+                    Guest? guestToRemove = guestRepository.GetGuest(guestToRemoveEmail);
                     if (guestToRemove is null)
                     {
                         Console.WriteLine("Guest not found.");
@@ -69,7 +73,7 @@ class Program
                     }
                     else
                     {
-                        guestToRemoveRep.RemoveGuest(guestToRemoveEmail);
+                        guestRepository.RemoveGuest(guestToRemoveEmail);
                         Console.WriteLine($"{guestToRemoveEmail} has been deleted.");
                     }
                     MenuUI.PressKeyDelay();
@@ -78,8 +82,7 @@ class Program
                 case "5": // Search guest by email
                     Console.Write("Search by email: ");
                     string? guestEmail = Console.ReadLine();
-                    GuestRepository guestrep = new GuestRepository(connectionString);
-                    Guest? guest = guestrep.GetGuest(guestEmail);
+                    Guest? guest = guestRepository.GetGuest(guestEmail);
                     if (guest is null)
                     {
                         Console.WriteLine("Guest not found.");
@@ -95,8 +98,7 @@ class Program
                     break;
 
                 case "6": // Show all rooms
-                    RoomRepository showRooms = new RoomRepository(connectionString);
-                    List<Room> rooms = showRooms.ListAllRooms();
+                    List<Room> rooms = roomRepository.ListAllRooms();
                     if (rooms.Count == 0)
                     {
                         Console.WriteLine("No rooms found.");
@@ -112,8 +114,7 @@ class Program
                     break;
 
                 case "7": // Show all available rooms
-                    RoomRepository showAvailableRooms = new RoomRepository(connectionString);
-                    List<Room> availableRooms = showAvailableRooms.ListAllAvailableRooms();
+                    List<Room> availableRooms = roomRepository.ListAllAvailableRooms();
                     if (availableRooms.Count == 0)
                     {
                         Console.WriteLine("No rooms found.");
@@ -141,10 +142,9 @@ class Program
                         {
 
                             case "1": // Change room number
-                                RoomRepository getRoomRepo = new RoomRepository(connectionString);
                                 Console.Write("Which room would you like to change the number for?: ");
                                 int oldRoomNumberInput = int.Parse(Console.ReadLine());
-                                Room? roomToCheck = getRoomRepo.GetRoom(oldRoomNumberInput);
+                                Room? roomToCheck = roomRepository.GetRoom(oldRoomNumberInput);
                                 if (roomToCheck is null)
                                 {
                                     Console.WriteLine("No such room exists.");
@@ -155,17 +155,16 @@ class Program
                                 {
                                     Console.Write("Enter new room number: ");
                                     int newRoomNumber = int.Parse(Console.ReadLine());
-                                    getRoomRepo.ChangeRoomNumber(oldRoomNumberInput, newRoomNumber);
+                                    roomRepository.ChangeRoomNumber(oldRoomNumberInput, newRoomNumber);
                                     Console.WriteLine("Room number changed!");
                                     MenuUI.PressKeyDelay();
                                     break;
                                 }
 
                             case "2": // Change room type
-                                RoomRepository getRoomRepo2 = new RoomRepository(connectionString);
                                 Console.Write("Which room would you like to change the type for?: ");
                                 int oldTypeRoomInput = int.Parse(Console.ReadLine());
-                                Room? roomTypeToCheck = getRoomRepo2.GetRoom(oldTypeRoomInput);
+                                Room? roomTypeToCheck = roomRepository.GetRoom(oldTypeRoomInput);
                                 if (roomTypeToCheck is null)
                                 {
                                     Console.WriteLine("No such room exists.");
@@ -176,30 +175,28 @@ class Program
                                 {
                                     Console.Write("Enter new room type: ");
                                     string? newRoomType = Console.ReadLine();
-                                    getRoomRepo2.ChangeRoomType(oldTypeRoomInput, newRoomType);
+                                    roomRepository.ChangeRoomType(oldTypeRoomInput, newRoomType);
                                     Console.WriteLine("Room type changed!");
                                     MenuUI.PressKeyDelay();
                                     break;
                                 }
 
                             case "3": // Change room capacity
-                                RoomRepository getRoomCapRepo = new RoomRepository(connectionString);
                                 Console.Write("Which room type would you like to change the capacity for?");
                                 string? roomType = Console.ReadLine();
                                 Console.Write("Enter new capacity: ");
                                 int newCap = int.Parse(Console.ReadLine());
-                                getRoomCapRepo.ChangeRoomCapacity(roomType, newCap);
+                                roomRepository.ChangeRoomCapacity(roomType, newCap);
                                 Console.WriteLine("Capacity updated!");
                                 MenuUI.PressKeyDelay();
                                 break;
 
                             case "4": // Change room rate
-                                RoomRepository changeRoomRateRepo = new RoomRepository(connectionString);
                                 Console.Write("Which room type would you like to change the nightly rate for?: ");
                                 string? newRateTypeInput = Console.ReadLine();
                                 Console.Write("Enter new rate: ");
                                 decimal newRate = decimal.Parse(Console.ReadLine());
-                                changeRoomRateRepo.ChangeRoomRatePerNight(newRateTypeInput, newRate);
+                                roomRepository.ChangeRoomRatePerNight(newRateTypeInput, newRate);
                                 Console.WriteLine("Rate updated!");
                                 MenuUI.PressKeyDelay();
                                 break;
@@ -243,8 +240,7 @@ class Program
                     break;
 
                 case "10": // List all available services
-                    ServiceRepository listingServices = new ServiceRepository(connectionString);
-                    List<Service> availableServices = listingServices.ListServices();
+                    List<Service> availableServices = serviceRepository.ListServices();
                     if (availableServices.Count == 0)
                     {
                         Console.WriteLine("No services found.");
@@ -269,7 +265,6 @@ class Program
                         break;
                     }
 
-                    ReviewRepository reviewRepository = new ReviewRepository(connectionString);
                     string? review = reviewRepository.ReadReview(bookingIdToCheck);
                     if (review == null)
                     {
@@ -290,8 +285,7 @@ class Program
                     break;
 
                 case "12": // List all reviews
-                    ReviewRepository listReviews = new ReviewRepository(connectionString);
-                    List<Review> reviews = listReviews.GetReviews();
+                    List<Review> reviews = reviewRepository.GetReviews();
                     foreach (Review rev in reviews)
                     {
                         Console.WriteLine($"Booking: {rev.BookingId} - Rating: {rev.Rating}");
@@ -310,10 +304,13 @@ class Program
                 case "14": // Remove review
                     Console.Write("Remove review by Booking Id: ");
                     string reviewToRemove = Console.ReadLine();
-                    ReviewRepository removeReview = new ReviewRepository(connectionString);
-                    removeReview.RemoveReview(int.Parse(reviewToRemove));
+                    reviewRepository.RemoveReview(int.Parse(reviewToRemove));
                     Console.WriteLine("Review removed!");
                     MenuUI.PressKeyDelay();
+                    break;
+
+                case "15": // Exit Program
+                    Environment.Exit(0);
                     break;
             }
         }
