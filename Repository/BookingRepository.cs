@@ -13,6 +13,72 @@ public class BookingRepository : IBooking
         ConnectionString = connectionString;
     }
 
+    public int CheckInReservation(string email)
+    {
+        using IDbConnection db = new MySqlConnection(ConnectionString);
+
+        const string sql = """
+        UPDATE RoomReservation rr
+        JOIN Guest g ON g.Id = rr.GuestId
+        JOIN Booking b ON b.Id = rr.BookingId
+        SET rr.ActualCheckIn = CURRENT_DATE
+        WHERE g.Email = @email
+          AND b.Status <> 'Cancelled'
+          AND rr.ActualCheckIn IS NULL
+          AND rr.ActualCheckOut IS NULL
+        """;
+
+        return db.Execute(sql, new { email });
+    }
+
+    public int CheckOutReservation(string email)
+    {
+        using IDbConnection db = new MySqlConnection(ConnectionString);
+
+        db.Open();
+        using var transaction = db.BeginTransaction();
+
+        const string checkOutSql = """
+            UPDATE RoomReservation rr
+            JOIN Guest g ON g.Id = rr.GuestId
+            SET rr.ActualCheckOut = CURRENT_DATE
+            WHERE g.Email = @email
+              AND rr.ActualCheckIn IS NOT NULL
+              AND rr.ActualCheckOut IS NULL
+            """;
+
+        int reservationsCheckedOut = db.Execute(checkOutSql, new { email }, transaction);
+
+        if (reservationsCheckedOut == 0)
+        {
+            transaction.Commit();
+            return 0;
+        }
+
+        const string completeBookingsSql = """
+            UPDATE Booking b
+            SET Status = 'Completed'
+            WHERE b.Status <> 'Cancelled'
+              AND EXISTS (
+                  SELECT 1
+                  FROM RoomReservation rr
+                  JOIN Guest g ON g.Id = rr.GuestId
+                  WHERE rr.BookingId = b.Id
+                    AND g.Email = @email
+              )
+              AND NOT EXISTS (
+                  SELECT 1
+                  FROM RoomReservation remaining
+                  WHERE remaining.BookingId = b.Id
+                    AND remaining.ActualCheckOut IS NULL
+              )
+            """;
+
+        db.Execute(completeBookingsSql, new { email }, transaction);
+        transaction.Commit();
+        return reservationsCheckedOut;
+    }
+
     public int CreateBooking(Booking booking, RoomReservation roomReservation)
     {
         using IDbConnection db = new MySqlConnection(ConnectionString);
@@ -261,5 +327,29 @@ public class BookingRepository : IBooking
             WHERE bs.BookingId = @bookingId
         """;
         return db.Query<Service>(sql, new { bookingId }).ToList();
+    }
+
+    public List<RoomReservation> GetRoomReservations(string email)
+    {
+        using IDbConnection db = new MySqlConnection(ConnectionString);
+        const string sql = """
+            SELECT
+                rr.Id,
+                rr.GuestId,
+                rr.RoomId,
+                rr.BookingId,
+                rr.CheckInDate AS CheckinDate,
+                rr.CheckOutDate,
+                rr.ActualCheckIn,
+                rr.ActualCheckOut,
+                CONCAT(g.FName, ' ', g.LName) AS GuestName,
+                r.RoomNumber
+            FROM RoomReservation rr
+            JOIN Guest g ON g.Id = rr.GuestId
+            JOIN Room r ON r.Id = rr.RoomId
+            WHERE g.Email = @email
+            """;
+
+        return db.Query<RoomReservation>(sql, new { email }).ToList();
     }
 }

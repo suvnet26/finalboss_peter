@@ -1,6 +1,4 @@
-﻿using System.Runtime.InteropServices;
-using MailKit.Net.Imap;
-
+﻿
 namespace finalboss;
 
 class Program
@@ -38,16 +36,16 @@ class Program
                 case "1": // Checkin
                     {
                         Console.Write("Guest email: ");
-                        string? email = Console.ReadLine();
+                        string? checkInEmail = Console.ReadLine();
 
-                        if (string.IsNullOrWhiteSpace(email))
+                        if (string.IsNullOrWhiteSpace(checkInEmail))
                         {
                             Console.WriteLine("Email is required.");
                             break;
                         }
 
-                        Guest? bookingGuest = guestRepository.GetGuest(email);
-                        if (bookingGuest is null)
+                        Guest? checkInGuest = guestRepository.GetGuest(checkInEmail);
+                        if (checkInGuest is null)
                         {
                             Console.WriteLine("Guest not found.");
                             break;
@@ -84,7 +82,7 @@ class Program
 
                         int nights = (checkOut.Date - checkIn.Date).Days;
                         var booking = new Booking(0, "Confirmed", room.RatePerNight * nights, DateTime.Today);
-                        var reservation = new RoomReservation(0, bookingGuest.Id, room.Id, 0, checkIn, checkOut);
+                        var reservation = new RoomReservation(0, checkInGuest.Id, room.Id, 0, checkIn, checkOut);
 
                         int bookingId = bookingRepository.CreateBooking(booking, reservation);
                         Console.WriteLine($"Booking created with ID {bookingId}.");
@@ -92,7 +90,26 @@ class Program
                         break;
                     }
 
-                case "2":
+                case "2": // Checkout
+                    Console.Write("Guest email: ");
+                    string? email = Console.ReadLine();
+
+                    if (string.IsNullOrWhiteSpace(email))
+                    {
+                        Console.WriteLine("Email is required.");
+                        MenuUI.PressKeyDelay();
+                        break;
+                    }
+
+                    Guest? bookingGuest = guestRepository.GetGuest(email);
+                    if (bookingGuest is null)
+                    {
+                        Console.WriteLine("Guest not found.");
+                        MenuUI.PressKeyDelay();
+                        break;
+                    }
+                    bookingRepository.CheckOutReservation(email);
+                    MenuUI.PressKeyDelay();
                     break;
 
                 case "3": // Add new guest
@@ -123,14 +140,15 @@ class Program
                     {
                         Console.WriteLine("Guest not found.");
                         MenuUI.PressKeyDelay();
+                        break;
                     }
                     else
                     {
                         guestRepository.RemoveGuest(guestToRemoveEmail);
                         Console.WriteLine($"{guestToRemoveEmail} has been deleted.");
+                        MenuUI.PressKeyDelay();
+                        break;
                     }
-                    MenuUI.PressKeyDelay();
-                    break;
 
                 case "5": // Search guest by email
                     Console.Write("Search by email: ");
@@ -272,10 +290,6 @@ class Program
                         switch (bookingMenuInput)
                         {
                             case "1": // Add Reservation to Booking
-                                break;
-                            case "2": // Add Guest to Reservation
-                                break;
-                            case "3": // Remove Guest from Reservation
                                 break;
                             case "4": // Remove Reservation from Booking
                                 break;

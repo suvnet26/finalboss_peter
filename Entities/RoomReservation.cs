@@ -12,9 +12,13 @@ public class RoomReservation
 
     public DateTime CheckOutDate { get; set; }
 
-    public DateTime ActualCheckIn { get; set; }
+    public DateTime? ActualCheckIn { get; set; }
 
-    public DateTime ActualCheckOut { get; set; }
+    public DateTime? ActualCheckOut { get; set; }
+
+    public string GuestName { get; set; } = string.Empty;
+
+    public int RoomNumber { get; set; }
 
     public RoomReservation(int id, int guestId, int roomId, int bookingId, DateTime checkInDate, DateTime checkOutDate)
     {
