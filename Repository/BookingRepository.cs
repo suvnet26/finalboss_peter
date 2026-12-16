@@ -3,8 +3,6 @@ using finalboss;
 using MySql.Data.MySqlClient;
 using Dapper;
 using System.Data;
-using System.Transactions;
-using ZstdSharp.Unsafe;
 
 public class BookingRepository : IBooking
 {
@@ -65,6 +63,67 @@ public class BookingRepository : IBooking
         return db.Execute(sql, new { bookingId });
     }
 
+    public int AddReservationToBooking(Booking booking, RoomReservation reservation)
+    {
+        using IDbConnection db = new MySqlConnection(ConnectionString);
+
+        db.Open();
+        using var transaction = db.BeginTransaction();
+
+        string? bookingStatus = db.QuerySingleOrDefault<string>(
+            "SELECT Status FROM Booking WHERE Id = @bookingId FOR UPDATE",
+            new { bookingId = booking.Id },
+            transaction);
+
+        const string roomCostSql = """
+            SELECT RatePerNight * DATEDIFF(@CheckOutDate, @CheckInDate)
+            FROM Room
+            WHERE Id = @RoomId
+        """;
+
+        decimal? reservationCost = db.QuerySingleOrDefault<decimal?>(
+            roomCostSql,
+            new
+            {
+                reservation.RoomId,
+                CheckInDate = reservation.CheckinDate,
+                reservation.CheckOutDate
+            },
+            transaction);
+
+
+        reservation.BookingId = booking.Id;
+
+        const string insertReservationSql = """
+            INSERT INTO RoomReservation (GuestId, RoomId, BookingId, CheckInDate, CheckOutDate)
+            VALUES (@GuestId, @RoomId, @BookingId, @CheckInDate, @CheckOutDate)
+        """;
+
+        int rowsInserted = db.Execute(
+            insertReservationSql, new
+            {
+                reservation.GuestId,
+                reservation.RoomId,
+                reservation.BookingId,
+                CheckInDate = reservation.CheckinDate,
+                reservation.CheckOutDate
+            },
+            transaction);
+
+        const string updateBookingCostSql = """
+            UPDATE Booking
+            SET Cost = Cost + @reservationCost
+            WHERE Id = @bookingId
+        """;
+
+        db.Execute(
+            updateBookingCostSql,
+            new { reservationCost, bookingId = booking.Id },
+            transaction);
+
+        transaction.Commit();
+        return rowsInserted;
+    }
 
     public int AddServiceToBooking(int bookingId, int serviceId)
     {
