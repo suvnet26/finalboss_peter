@@ -75,6 +75,12 @@ public class BookingRepository : IBooking
             new { bookingId = booking.Id },
             transaction);
 
+        if (bookingStatus is null || bookingStatus.Equals("Cancelled", StringComparison.CurrentCultureIgnoreCase))
+        {
+            Console.WriteLine("Booking not found or cancelled.");
+            return 0;
+        }
+
         const string roomCostSql = """
             SELECT RatePerNight * DATEDIFF(@CheckOutDate, @CheckInDate)
             FROM Room
