@@ -294,19 +294,17 @@ class Program
                             case "4": // Remove Reservation from Booking
                                 break;
                             case "5": // Add Service to Booking
-                                break;
-                            case "6": // Remove Service from Booking
-                                Console.Write("Guest email: ");
-                                string? guestToRemoveServiceEmail = Console.ReadLine();
 
-                                if (string.IsNullOrWhiteSpace(guestToRemoveServiceEmail))
+                                string? emailToAddService = Console.ReadLine();
+
+                                if (string.IsNullOrWhiteSpace(emailToAddService))
                                 {
                                     Console.WriteLine("Email is required.");
                                     MenuUI.PressKeyDelay();
                                     break;
                                 }
 
-                                var bookings = bookingRepository.GetBookings(guestToRemoveServiceEmail)
+                                var bookings = bookingRepository.GetBookings(emailToAddService)
                                     .Where(b => !string.Equals(
                                         b.Status, "Cancelled", StringComparison.OrdinalIgnoreCase))
                                     .ToList();
@@ -322,8 +320,72 @@ class Program
                                     Console.WriteLine($"Booking {booking.Id}: {booking.Status}, cost {booking.Cost}");
 
                                 Console.Write("Booking ID: ");
+                                if (!int.TryParse(Console.ReadLine(), out int selectedBookingId) ||
+                                    !bookings.Any(b => b.Id == selectedBookingId))
+                                {
+                                    Console.WriteLine("Invalid booking ID.");
+                                    MenuUI.PressKeyDelay();
+                                    break;
+                                }
+
+                                var availableServicesToAdd = serviceRepository.ListServices();
+                                if (availableServicesToAdd.Count == 0)
+                                {
+                                    Console.WriteLine("No services are available.");
+                                    MenuUI.PressKeyDelay();
+                                    break;
+                                }
+
+                                foreach (var service in availableServicesToAdd)
+                                    Console.WriteLine($"Service {service.Id}: {service.Name} — {service.Price}");
+
+                                Console.Write("Service ID to add: ");
+                                if (!int.TryParse(Console.ReadLine(), out int selectedServiceId) ||
+                                    !availableServicesToAdd.Any(s => s.Id == selectedServiceId))
+                                {
+                                    Console.WriteLine("Invalid service ID.");
+                                    MenuUI.PressKeyDelay();
+                                    break;
+                                }
+
+                                int added = bookingRepository.AddServiceToBooking(
+                                    selectedBookingId, selectedServiceId);
+
+                                Console.WriteLine(added == 1
+                                    ? "Service added to the booking."
+                                    : "Service could not be added.");
+
+                                MenuUI.PressKeyDelay();
+                                break;
+                            case "6": // Remove Service from Booking
+                                Console.Write("Guest email: ");
+                                string? guestToRemoveServiceEmail = Console.ReadLine();
+
+                                if (string.IsNullOrWhiteSpace(guestToRemoveServiceEmail))
+                                {
+                                    Console.WriteLine("Email is required.");
+                                    MenuUI.PressKeyDelay();
+                                    break;
+                                }
+
+                                var bookingsToRemoveService = bookingRepository.GetBookings(guestToRemoveServiceEmail)
+                                    .Where(b => !string.Equals(
+                                        b.Status, "Cancelled", StringComparison.OrdinalIgnoreCase))
+                                    .ToList();
+
+                                if (bookingsToRemoveService.Count == 0)
+                                {
+                                    Console.WriteLine("No active bookings found for that guest.");
+                                    MenuUI.PressKeyDelay();
+                                    break;
+                                }
+
+                                foreach (var booking in bookingsToRemoveService)
+                                    Console.WriteLine($"Booking {booking.Id}: {booking.Status}, cost {booking.Cost}");
+
+                                Console.Write("Booking ID: ");
                                 if (!int.TryParse(Console.ReadLine(), out int bookingId) ||
-                                    !bookings.Any(b => b.Id == bookingId))
+                                    !bookingsToRemoveService.Any(b => b.Id == bookingId))
                                 {
                                     Console.WriteLine("Invalid booking ID.");
                                     MenuUI.PressKeyDelay();
