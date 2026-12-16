@@ -311,7 +311,7 @@ public class BookingRepository : IBooking
         using IDbConnection db = new MySqlConnection(ConnectionString);
         const string sql = """
             SELECT DISTINCT b.Id, b.Status, b.Cost, b.BookingDate FROM Booking b
-            JOIN RoomReservation rr ON rr.BookingId = Booking.Id
+            JOIN RoomReservation rr ON rr.BookingId = b.Id
             JOIN Guest g ON g.Id = rr.GuestId
             WHERE g.email = @email
         """;
