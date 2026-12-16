@@ -125,6 +125,56 @@ public class BookingRepository : IBooking
         return rowsInserted;
     }
 
+    public int RemoveReservationFromBooking(Booking booking, RoomReservation reservation)
+    {
+        using IDbConnection db = new MySqlConnection(ConnectionString);
+        db.Open();
+
+        using var transaction = db.BeginTransaction();
+
+        const string reservationCostSql = """
+            SELECT r.RatePerNight * DATEDIFF(rr.CheckOutDate, rr.CheckInDate)
+            FROM RoomReservation rr
+            JOIN Room r ON r.Id = rr.RoomId
+            WHERE rr.Id = @reservationId
+              AND rr.BookingId = @bookingId
+            FOR UPDATE
+        """;
+
+        decimal? reservationCost = db.QuerySingleOrDefault<decimal?>(
+            reservationCostSql,
+            new { reservationId = reservation.Id, bookingId = booking.Id },
+            transaction);
+
+        if (reservationCost is null)
+            return 0;
+
+        const string deleteReservationSql = """
+            DELETE FROM RoomReservation
+            WHERE Id = @reservationId
+              AND BookingId = @bookingId
+        """;
+
+        int rowsDeleted = db.Execute(
+            deleteReservationSql,
+            new { reservationId = reservation.Id, bookingId = booking.Id },
+            transaction);
+
+        if (rowsDeleted == 0)
+            return 0;
+
+        const string updateBookingCostSql = """
+            UPDATE Booking
+            SET Cost = Cost - @reservationCost
+            WHERE Id = @bookingId
+        """;
+
+        db.Execute(updateBookingCostSql, new { reservationCost, bookingId = booking.Id }, transaction);
+
+        transaction.Commit();
+        return rowsDeleted;
+    }
+
     public int AddServiceToBooking(int bookingId, int serviceId)
     {
         using MySqlConnection db = new MySqlConnection(ConnectionString);
