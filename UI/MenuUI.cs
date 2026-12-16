@@ -26,16 +26,12 @@ abstract class MenuUI
     public static void DisplayChangeBookingMenu()
     {
         System.Console.WriteLine("*****************************************");
-        System.Console.WriteLine("* 1. List Bookings by Guest email       *");
-        System.Console.WriteLine("* 2. List Reservation for Booking       *");
-        System.Console.WriteLine("* 3. Add Reservation to Booking         *");
-        System.Console.WriteLine("* 4. Add Guest to Reservation           *");
-        System.Console.WriteLine("* 5. Remove Guest from Reservation      *");
-        System.Console.WriteLine("* 6. Remove Reservation from Booking    *");
-        System.Console.WriteLine("* 7. Add Service to Booking             *");
-        System.Console.WriteLine("* 8. Remove Service from Booking        *");
-        System.Console.WriteLine("* 9. Cancel Booking                     *");
-        System.Console.WriteLine("* 10. Exit Booking Menu                  *");
+        System.Console.WriteLine("* 1. Add Reservation to Booking         *");
+        System.Console.WriteLine("* 2. Remove Reservation from Booking    *");
+        System.Console.WriteLine("* 3. Add Service to Booking             *");
+        System.Console.WriteLine("* 4. Remove Service from Booking        *");
+        System.Console.WriteLine("* 5. Remove Booking                     *");
+        System.Console.WriteLine("* 6. Exit Booking menu                  *");
         System.Console.WriteLine("*****************************************");
     }
 
