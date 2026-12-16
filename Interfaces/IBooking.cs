@@ -21,4 +21,8 @@ public interface IBooking
     public int RemoveServiceFromBooking(int bookingId, int serviceId);
 
     public List<Booking> GetBookings(string email);
+
+    public List<RoomReservation> GetReservations(string email);
+
+    public List<Service> GetServicesFromBooking(int bookingId);
 }

@@ -23,7 +23,7 @@ public class BookingRepository : IBooking
         const string insertBookingSql = """
             INSERT INTO Booking (Status, Cost, BookingDate)
             VALUES (@Status, @Cost, @BookingDate)
-            """;
+        """;
 
         db.Execute(insertBookingSql, booking, transaction);
 
@@ -183,29 +183,62 @@ public class BookingRepository : IBooking
 
     public int AddServiceToBooking(int bookingId, int serviceId)
     {
-        using MySqlConnection db = new MySqlConnection(ConnectionString);
+        using IDbConnection db = new MySqlConnection(ConnectionString);
         db.Open();
 
         using var transaction = db.BeginTransaction();
 
         const string insertSql = """
-        INSERT INTO BookingService (BookingId, ServiceId)
-        VALUES (@bookingId, @serviceId)
+            INSERT INTO BookingService (BookingId, ServiceId)
+            VALUES (@bookingId, @serviceId)
         """;
 
-        int rowsInserted = db.Execute(
-            insertSql, new { bookingId, serviceId }, transaction);
+        int rowsInserted = db.Execute(insertSql, new { bookingId, serviceId }, transaction);
 
         const string updateCostSql = """
-        UPDATE Booking
-        SET Cost = Cost + (SELECT Price FROM Service WHERE Id = @serviceId)
-        WHERE Id = @bookingId
+            UPDATE Booking
+            SET Cost = Cost + (SELECT Price FROM Service WHERE Id = @serviceId)
+            WHERE Id = @bookingId
         """;
 
         db.Execute(updateCostSql, new { bookingId, serviceId }, transaction);
 
         transaction.Commit();
         return rowsInserted;
+    }
+
+    public int RemoveServiceFromBooking(int bookingId, int serviceId)
+    {
+        using IDbConnection db = new MySqlConnection(ConnectionString);
+        db.Open();
+
+        using var transaction = db.BeginTransaction();
+
+        const string removeSql = """
+            DELETE FROM BookingService
+            WHERE BookingId = @bookingId
+                AND ServiceId = @serviceId
+            LIMIT 1
+        """;
+
+        int rowsRemoved = db.Execute(removeSql, new { bookingId, serviceId }, transaction);
+
+        if (rowsRemoved == 0)
+        {
+            transaction.Commit();
+            return 0;
+        }
+
+        const string updateCostSql = """
+            UPDATE Booking
+            SET Cost = Cost - (SELECT Price FROM Service WHERE Id = @serviceId)
+            WHERE Id = @bookingId
+        """;
+
+        db.Execute(updateCostSql, new { bookingId, serviceId }, transaction);
+
+        transaction.Commit();
+        return rowsRemoved;
     }
 
     public List<Booking> GetBookings(string email)
