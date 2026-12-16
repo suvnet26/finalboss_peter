@@ -82,8 +82,7 @@ public class BookingRepository : IBooking
         }
 
         const string roomCostSql = """
-            SELECT RatePerNight * DATEDIFF(@CheckOutDate, @CheckInDate)
-            FROM Room
+            SELECT RatePerNight * DATEDIFF(@CheckOutDate, @CheckInDate) FROM Room
             WHERE Id = @RoomId
         """;
 
@@ -139,8 +138,7 @@ public class BookingRepository : IBooking
         using var transaction = db.BeginTransaction();
 
         const string reservationCostSql = """
-            SELECT r.RatePerNight * DATEDIFF(rr.CheckOutDate, rr.CheckInDate)
-            FROM RoomReservation rr
+            SELECT r.RatePerNight * DATEDIFF(rr.CheckOutDate, rr.CheckInDate) FROM RoomReservation rr
             JOIN Room r ON r.Id = rr.RoomId
             WHERE rr.Id = @reservationId
               AND rr.BookingId = @bookingId
@@ -246,11 +244,22 @@ public class BookingRepository : IBooking
 
         using IDbConnection db = new MySqlConnection(ConnectionString);
         const string sql = """
-            SELECT DISTINCT Booking.Id, Booking.Status, Booking.Cost, Booking.BookingDate FROM Booking
-            JOIN RoomReservation ON RoomReservation.BookingId = Booking.Id
-            JOIN Guest ON Guest.Id = RoomReservation.GuestId
-            WHERE Guest.email = @email
+            SELECT DISTINCT b.Id, b.Status, b.Cost, b.BookingDate FROM Booking b
+            JOIN RoomReservation rr ON rr.BookingId = Booking.Id
+            JOIN Guest g ON g.Id = rr.GuestId
+            WHERE g.email = @email
         """;
         return db.Query<Booking>(sql, new { email }).ToList();
+    }
+
+    public List<Service> GetServicesFromBooking(int bookingId)
+    {
+        using IDbConnection db = new MySqlConnection(ConnectionString);
+        const string sql = """
+            SELECT s.Id, s.Name, s.Price FROM BookingService bs
+            JOIN Service s ON s.Id = bs.ServiceId
+            WHERE bs.BookingId = @bookingId
+        """;
+        return db.Query<Service>(sql, new { bookingId }).ToList();
     }
 }
