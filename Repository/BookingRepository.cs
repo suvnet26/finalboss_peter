@@ -51,6 +51,19 @@ public class BookingRepository : IBooking
         return bookingId;
     }
 
+    public int CancelBooking(int bookingId)
+    {
+        using IDbConnection db = new MySqlConnection(ConnectionString);
+
+        const string sql = """
+            UPDATE Booking
+            SET Status = 'Cancelled'
+            WHERE Id = @bookingId
+                AND Status <> 'Cancelled'
+        """;
+
+        return db.Execute(sql, new { bookingId });
+    }
 
 
     public int AddServiceToBooking(int bookingId, int serviceId)

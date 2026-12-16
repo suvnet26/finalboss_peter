@@ -6,7 +6,7 @@ public interface IBooking
 {
     public int CreateBooking(Booking booking, RoomReservation reservation);
 
-    public int CancelBooking(Booking booking);
+    public int CancelBooking(int bookingId);
 
     public int AddReservationToBooking(Booking booking, RoomReservation reservation);
 
