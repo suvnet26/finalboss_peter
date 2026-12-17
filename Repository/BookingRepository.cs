@@ -352,4 +352,15 @@ public class BookingRepository : IBooking
 
         return db.Query<RoomReservation>(sql, new { email }).ToList();
     }
+
+    public List<Booking> GetAllBookings()
+    {
+        using IDbConnection db = new MySqlConnection(ConnectionString);
+        const string sql = """
+            SELECT Id, Status, Cost, BookingDate
+            FROM Booking
+            ORDER BY Id
+        """;
+        return db.Query<Booking>(sql).ToList();
+    }
 }

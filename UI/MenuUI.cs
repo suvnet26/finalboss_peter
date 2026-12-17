@@ -31,7 +31,8 @@ abstract class MenuUI
         System.Console.WriteLine("* 3. Add Service to Booking             *");
         System.Console.WriteLine("* 4. Remove Service from Booking        *");
         System.Console.WriteLine("* 5. Remove Booking                     *");
-        System.Console.WriteLine("* 6. Exit Booking menu                  *");
+        System.Console.WriteLine("* 6. List All Bookings                  *");
+        System.Console.WriteLine("* 7. Exit Booking menu                  *");
         System.Console.WriteLine("*****************************************");
     }
 

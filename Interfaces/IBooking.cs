@@ -22,6 +22,8 @@ public interface IBooking
 
     public List<Booking> GetBookings(string email);
 
+    public List<Booking> GetAllBookings();
+
     public List<RoomReservation> GetRoomReservations(string email);
 
     public List<Service> GetServicesFromBooking(int bookingId);

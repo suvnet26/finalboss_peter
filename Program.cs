@@ -41,20 +41,39 @@ class Program
                         if (string.IsNullOrWhiteSpace(checkInEmail))
                         {
                             Console.WriteLine("Email is required.");
+                            MenuUI.PressKeyDelay();
                             break;
                         }
 
                         Guest? checkInGuest = guestRepository.GetGuest(checkInEmail);
                         if (checkInGuest is null)
                         {
-                            Console.WriteLine("Guest not found.");
+                            Console.WriteLine("Guest not found. Add the guest before creating a booking.");
+                            MenuUI.PressKeyDelay();
                             break;
                         }
 
+                        int reservationsCheckedIn = bookingRepository.CheckInReservation(checkInEmail);
+                        if (reservationsCheckedIn > 0)
+                        {
+                            Console.WriteLine($"Checked in {reservationsCheckedIn} reservation(s).");
+                            MenuUI.PressKeyDelay();
+                            break;
+                        }
+
+                        if (bookingRepository.GetBookings(checkInEmail).Count > 0)
+                        {
+                            Console.WriteLine("No eligible reservation found for this guest.");
+                            MenuUI.PressKeyDelay();
+                            break;
+                        }
+
+                        Console.WriteLine("No booking found. Create one now.");
                         Console.Write("Room number: ");
                         if (!int.TryParse(Console.ReadLine(), out int roomNumber))
                         {
                             Console.WriteLine("Invalid room number.");
+                            MenuUI.PressKeyDelay();
                             break;
                         }
 
@@ -62,6 +81,7 @@ class Program
                         if (room is null)
                         {
                             Console.WriteLine("Room not found.");
+                            MenuUI.PressKeyDelay();
                             break;
                         }
 
@@ -69,6 +89,7 @@ class Program
                         if (!DateTime.TryParse(Console.ReadLine(), out DateTime checkIn))
                         {
                             Console.WriteLine("Invalid check-in date.");
+                            MenuUI.PressKeyDelay();
                             break;
                         }
 
@@ -77,6 +98,7 @@ class Program
                             checkOut.Date <= checkIn.Date)
                         {
                             Console.WriteLine("Invalid check-out date.");
+                            MenuUI.PressKeyDelay();
                             break;
                         }
 
@@ -643,7 +665,25 @@ class Program
 
                                 MenuUI.PressKeyDelay();
                                 break;
-                            case "6": // Exit Booking Menu
+
+                            case "6": // List all bookings
+                                List<Booking> allBookings = bookingRepository.GetAllBookings();
+                                if (allBookings.Count == 0)
+                                {
+                                    Console.WriteLine("No bookings found.");
+                                }
+                                else
+                                {
+                                    foreach (Booking booking in allBookings)
+                                    {
+                                        Console.WriteLine(
+                                            $"Booking ID: {booking.Id}, Status: {booking.Status}, Cost: {booking.Cost}, Date: {booking.BookingDate:yyyy-MM-dd}");
+                                    }
+                                }
+                                MenuUI.PressKeyDelay();
+                                break;
+
+                            case "7": // Exit Booking Menu
                                 exitBookingMenu = true;
                                 break;
                         }
